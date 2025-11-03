@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema Ventas (MVP)</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🛒 <b>Sistema Ventas (MVP)</b></div>
+    <nav class="tabs">
+      <button data-tab="clientes">Clientes</button>
+      <button data-tab="productos">Productos</button>
+      <button data-tab="notas">Nueva Nota</button>
+      <button data-tab="cobranza">Cobranza</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="clientes" class="panel">
+      <h2>Clientes</h2>
+      <form id="formCliente" class="grid-3">
+        <div>
+          <label>Nombre</label>
+          <input id="c_nombre" type="text" placeholder="Cliente S.A. de C.V.">
+        </div>
+        <div>
+          <label>Límite crédito</label>
+          <input id="c_limite" type="number" min="0" step="0.01" value="0">
+        </div>
+        <div>
+          <label>Días crédito</label>
+          <input id="c_dias" type="number" min="0" step="1" value="0">
+        </div>
+        <div class="col-span-3">
+          <button type="submit" class="btn-primary">Guardar cliente</button>
+          <span id="msgCliente" class="msg"></span>
+        </div>
+      </form>
+
+      <div class="panel">
+        <table id="tabla_clientes" class="table">
+          <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Crédito</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="productos" class="panel hidden">
+      <h2>Productos</h2>
+      <form id="formProducto" class="grid-4">
+        <div>
+          <label>SKU</label>
+          <input id="p_sku" type="text" placeholder="ABC-123">
+        </div>
+        <div class="col-span-2">
+          <label>Nombre</label>
+          <input id="p_nombre" type="text" placeholder="Sandalia modelo X">
+        </div>
+        <div>
+          <label>Precio lista</label>
+          <input id="p_precio" type="number" min="0" step="0.01" value="0">
+        </div>
+        <div>
+          <label>Categoría</label>
+          <input id="p_categoria" type="text" placeholder="Calzado">
+        </div>
+        <div>
+          <label>Costo unitario</label>
+          <input id="p_costo" type="number" min="0" step="0.01" value="0">
+        </div>
+        <div>
+          <label>Unidad</label>
+          <input id="p_unidad" type="text" value="PZA">
+        </div>
+        <div>
+          <label>Stock</label>
+          <input id="p_stock" type="number" min="0" step="0.01" value="0">
+        </div>
+        <div>
+          <label>Stock mínimo</label>
+          <input id="p_stock_min" type="number" min="0" step="0.01" value="0">
+        </div>
+        <div class="col-span-4">
+          <button type="submit" class="btn-primary">Guardar producto</button>
+          <span id="msgProducto" class="msg"></span>
+        </div>
+      </form>
+
+      <div class="panel">
+        <table id="tabla_productos" class="table">
+          <thead>
+            <tr><th>ID</th><th>SKU</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="notas" class="panel hidden">
+      <h2>Nueva Nota</h2>
+      <form id="formNota" class="grid-4">
+        <div>
+          <label>Folio</label>
+          <input id="n_folio" type="text" placeholder="Opcional">
+        </div>
+        <div>
+          <label>Fecha</label>
+          <input id="n_fecha" type="date">
+        </div>
+        <div class="col-span-2">
+          <label>Cliente</label>
+          <select id="n_cliente"></select>
+        </div>
+
+        <div>
+          <label>Tipo de venta</label>
+          <select id="n_tipo">
+            <option value="CONTADO">CONTADO</option>
+            <option value="CREDITO">CREDITO</option>
+          </select>
+        </div>
+        <div>
+          <label>Días crédito</label>
+          <input id="n_dias" type="number" min="0" step="1" value="0">
+        </div>
+        <div>
+          <label><input type="checkbox" id="n_iva"> Aplicar IVA (16%)</label>
+        </div>
+
+        <div class="col-span-4">
+          <h3>Detalle</h3>
+          <div id="detalle" class="col-span-4"></div>
+          <div style="margin-top:12px; display:flex; gap:12px">
+            <button type="button" id="btnAgregarRenglon" class="btn">Agregar producto</button>
+            <button type="submit" class="btn-primary">Guardar Nota</button>
+          </div>
+          <div><span id="msgNota" class="msg"></span></div>
+        </div>
+      </form>
+
+      <h3 style="margin-top:20px">Últimas notas</h3>
+      <div id="lista_notas"></div>
+    </section>
+
+    <section id="cobranza" class="panel hidden">
+      <h2>Cobranza</h2>
+      <div class="panel">
+        <table id="tabla_cobranza" class="table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Total</th><th>Saldo</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© Sandalias Colima · PWA lista para instalar</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

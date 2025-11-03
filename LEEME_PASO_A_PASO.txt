@@ -1,0 +1,33 @@
+PASO A PASO (SIN PROGRAMAR)
+
+REQUISITOS:
+- Tener instalado Python 3.10+ (en Windows baja de python.org y marca "Add Python to PATH").
+
+1) Abrir una terminal en la carpeta 'backend' de este proyecto.
+2) Crear entorno e instalar dependencias:
+   Windows:
+     py -m venv .venv
+     .venv\Scripts\activate
+     pip install -r requirements.txt
+   Mac:
+     python3 -m venv .venv
+     source .venv/bin/activate
+     pip install -r requirements.txt
+
+3) Ejecutar el servidor:
+     uvicorn backend.main:app --reload
+
+4) Abre en tu navegador:
+     http://127.0.0.1:8000
+   Verás la app (frontend). Prueba crear clientes/productos, generar una nota y ver la cobranza.
+
+5) Instalar en tu iPhone (PWA):
+   - En tu iPhone abre la URL del servidor (debes estar en la misma red; usa la IP de tu PC en lugar de 127.0.0.1).
+   - Safari → Compartir → "Añadir a pantalla de inicio". ¡Listo!
+
+6) Exportar/respaldar datos:
+   - El archivo 'data.db' se crea automáticamente en 'backend/'.
+   - Puedes moverlo para respaldo.
+
+7) Siguiente paso (opcional): Publicarla como app en App Store
+   - Envolver con Capacitor/cordova o reusar frontend con React/Capacitor.

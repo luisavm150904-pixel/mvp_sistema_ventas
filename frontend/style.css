@@ -1,0 +1,53 @@
+:root{
+  --azul:#003e8a;
+  --azul-2:#0756bf;
+  --bg:#f7f8fb;
+  --panel:#fff;
+  --text:#1b1f24;
+  --muted:#6b7280;
+  --ok:#0d9488;
+  --err:#dc2626;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial}
+header{background:var(--azul);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:20}
+h1{margin:0 0 6px 0;font-size:20px}
+main{max-width:1100px;margin:20px auto;padding:0 12px}
+h2{margin:6px 0 10px 0}
+h3{margin:0 0 8px 0}
+.panel{background:var(--panel);border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:10px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.col-3{grid-column:span 3}
+.col-4{grid-column:span 4}
+.right{text-align:right}
+.row{display:flex;align-items:center;gap:10px}
+input,select,button{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
+input[type=checkbox]{width:auto}
+button{cursor:pointer;background:#fff}
+.btn{background:#fff}
+.btn-primary{background:var(--azul-2);border:none;color:#fff;font-weight:600}
+.btn-danger{background:#fee2e2;border:1px solid #ef4444;color:#991b1b}
+.btn-ghost{background:#f3f4f6}
+.msg{margin-left:8px;color:var(--muted)}
+.hidden{display:none}
+
+nav.tabs{display:flex;gap:8px;margin-top:6px}
+nav.tabs button{background:#0a4ea8;color:#fff;border:none;opacity:.85}
+nav.tabs button.active, nav.tabs button:hover{opacity:1}
+
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th,td{border-bottom:1px solid #eef0f4;padding:10px;text-align:left;font-size:14px}
+tbody tr:hover{background:#fafafa}
+
+.totales{display:flex;gap:24px;justify-content:flex-end;padding:4px 8px;color:#111}
+.w80{width:80px}
+
+@media (max-width:840px){
+  .grid-4{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .grid-4,.grid-3{grid-template-columns:1fr}
+  nav.tabs{flex-wrap:wrap}
+}
